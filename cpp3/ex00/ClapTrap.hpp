@@ -6,7 +6,7 @@
 /*   By: csteylae <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 20:58:09 by csteylae          #+#    #+#             */
-/*   Updated: 2025/09/11 17:36:36 by csteylae         ###   ########.fr       */
+/*   Updated: 2025/09/11 22:39:04 by csteylae         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ class ClapTrap
 {
 	public:
 	 ClapTrap(void); //Default ctor
+	 ClapTrap(const std::string name);
    	 ClapTrap(const std::string name, unsigned int hitPoint, unsigned int energyPoint, unsigned int attackDamage); //Param ctor
    	 ClapTrap(ClapTrap const & src); // Copy ctor
    	 ClapTrap& operator=(ClapTrap const & rhs); // Copy assignment operator
@@ -32,7 +33,7 @@ class ClapTrap
 	unsigned int	getHitPoint(void) const;
 	unsigned int	getAttackDamage(void) const;
 
-	protected:
+	private:
 	 std::string	_name;
 	 unsigned int	_hitPoint;
 	 unsigned int	_energyPoint;

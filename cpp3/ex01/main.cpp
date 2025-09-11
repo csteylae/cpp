@@ -33,13 +33,13 @@ void	call_ctor_test()
 
     std::cout << "\n========= Param constructor test =========\n" << std::endl;
     {
-	ScavTrap bob("Bob", 1, 2, 3);
+	ScavTrap bob("Bob");
 	print_stat(bob);
     }	// bob destroyed
 
     std::cout << "\n========= Copy constructor test =========\n" << std::endl;
     {
-	ScavTrap robert("Robert", 4,5,6);
+	ScavTrap robert("Robert");
 	print_stat(robert);
 	ScavTrap bob(robert);
 	print_stat(bob);
@@ -47,7 +47,7 @@ void	call_ctor_test()
       
     std::cout << "\n========= Copy assignment operator test =========\n" << std::endl;
     {
-	ScavTrap robert("Robert", 7,8,9);
+	ScavTrap robert("Robert");
 	print_stat(robert);
 	ScavTrap bob;
 	print_stat(bob);
@@ -61,8 +61,8 @@ int main()
     call_ctor_test();
 
     std::cout << "\n========= ScavTrap test =========\n" << std::endl;
-    ScavTrap roger("Roger", 100, 5, 30);
-    ScavTrap archibald("Archibald", 120, 7, 10);
+    ScavTrap roger("Roger");
+    ScavTrap archibald("Archibald");
 
     print_stat(roger);
     print_stat(archibald);
@@ -72,7 +72,7 @@ int main()
     std::cout << "\n-- Combat simulation --" << std::endl;
     for (unsigned int i = 0; i < 7; ++i)
       {
-	  roger.attack(archibald.getName());
+          roger.attack(archibald.getName());
           archibald.takeDamage(roger.getAttackDamage());
           print_stat(roger);
           print_stat(archibald);

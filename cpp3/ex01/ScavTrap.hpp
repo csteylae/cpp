@@ -19,7 +19,7 @@ class ScavTrap : public ClapTrap
 {
     public:
 	ScavTrap();
-   	ScavTrap(const std::string name, unsigned int hitPoint, unsigned int energyPoint, unsigned int attackDamage);
+	ScavTrap(const std::string name);
 	ScavTrap(ScavTrap const & src); // Canonical
 	ScavTrap& operator=(ScavTrap const & rhs); // Canonical
     	~ScavTrap();

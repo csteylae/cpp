@@ -30,7 +30,15 @@ int main()
 	print_stat(bob);
     }	// bob destroyed
 
-    std::cout << "\n========= Param constructor test =========\n" << std::endl;
+
+    std::cout << "\n========= Basic Param constructor test =========\n" << std::endl;
+    {
+	ClapTrap bob("Bob");
+	print_stat(bob);
+    }	// bob destroyed
+
+
+    std::cout << "\n========= Optional Param constructor test =========\n" << std::endl;
     {
 	ClapTrap bob("Bob", 1, 2, 3);
 	print_stat(bob);
@@ -58,7 +66,7 @@ int main()
     {
 
    	 ClapTrap clap1("Linus", 10, 10, 30);
-	 ClapTrap clap2("Roger", 40, 50, 60);
+	 ClapTrap clap2("Roger");
  	 print_stat(clap1);
       	 print_stat(clap2);
 	 
@@ -75,7 +83,7 @@ int main()
    	 print_stat(clap2);
 
    	 std::cout << "\n========= Death test =========" << std::endl;
-    	 clap2.takeDamage(20); // kill linus
+    	 clap2.takeDamage(20); // kill Roger
    	 clap2.attack(clap1.getName());  // should fail
    	 clap2.beRepaired(10); // should fail
     	 print_stat(clap2);
@@ -85,7 +93,7 @@ int main()
     {
         clap1.attack("a rock");
     }
-    clap1.beRepaired(2); // should fail (no energy left)
+    clap1.beRepaired(10); // should fail (no energy left)
     print_stat(clap1);
     }
     std::cout << "\n========= End of tests =========" << std::endl;

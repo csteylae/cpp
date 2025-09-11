@@ -22,10 +22,19 @@ ClapTrap::ClapTrap(void)
 }
 
 // Param
+ClapTrap::ClapTrap(const std::string name): _name(name)
+{
+	_hitPoint = 10;
+	_energyPoint = 10;
+	_attackDamage = 0;
+	std::cout << "ClapTrap " << *this << " created with param ctor" << std::endl;
+}
+
+// Super Param
 ClapTrap::ClapTrap(const std::string name, unsigned int hitPoint, unsigned int energyPoint, unsigned int attackDamage)
 : _name(name), _hitPoint(hitPoint), _energyPoint(energyPoint), _attackDamage(attackDamage)
 {
-    std::cout << "ClapTrap " << *this << " created with param ctor" << std::endl;
+    std::cout << "ClapTrap " << *this << " created with super param ctor" << std::endl;
 }
 
 // Copy
@@ -127,7 +136,10 @@ void	ClapTrap::beRepaired(unsigned int amount)
 			  << " hitpoint"
 			  << std::endl;
 		this->_energyPoint--;
-		this->_hitPoint+= amount;
+		if (this->_hitPoint + amount < this->_hitPoint)
+			this->_hitPoint = 4294967295;
+		else
+			this->_hitPoint+= amount;
 		return ;
 	}
 	std::cout << *this << " cannot repaired himself!" << std::endl;

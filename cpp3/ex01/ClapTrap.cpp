@@ -127,7 +127,10 @@ void	ClapTrap::beRepaired(unsigned int amount)
 			  << " hitpoint"
 			  << std::endl;
 		this->_energyPoint--;
-		this->_hitPoint+= amount;
+		if (this->_hitPoint + amount < this->_hitPoint)
+			this->_hitPoint = 4294967295;
+		else
+			this->_hitPoint+= amount;
 		return ;
 	}
 	std::cout << *this << " cannot repaired himself!" << std::endl;

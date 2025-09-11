@@ -7,7 +7,7 @@ class FragTrap : public ClapTrap
 {
     public:
 	FragTrap();
-	FragTrap(std::string name, unsigned int hitPoint, unsigned int energyPoint, unsigned int attackDamage);
+	FragTrap(std::string name);
     	FragTrap(FragTrap const & src); // Canonical
     	FragTrap& operator=(FragTrap const & rhs); // Canonical
     	~FragTrap();

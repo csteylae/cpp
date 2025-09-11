@@ -6,7 +6,7 @@
 /*   By: csteylae <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 17:30:38 by csteylae          #+#    #+#             */
-/*   Updated: 2025/09/11 18:02:05 by csteylae         ###   ########.fr       */
+/*   Updated: 2025/09/11 20:32:43 by csteylae         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,17 +15,13 @@
 
  /*--------------------------------- CONSTRUCTORS ----------------------------*/
 // Default
-FragTrap::FragTrap() : ClapTrap()
+FragTrap::FragTrap() : ClapTrap("Default", 100, 100, 30)
 {
-    this->_hitPoint = 100;
-    this->_energyPoint = 100;
-    this->_attackDamage = 30;
     std::cout << "FragTrap " << *this << " created with default ctor" << std::endl;
 }
 
 // Param
-FragTrap::FragTrap(std::string name, unsigned int hitPoint, unsigned int energyPoint, unsigned int attackDamage)
-    : ClapTrap(name, hitPoint, energyPoint, attackDamage)
+FragTrap::FragTrap(std::string name) : ClapTrap(name, 100, 100, 30)
 {
     std::cout << "FragTrap " << *this << " created with param ctor" << std::endl;
 }
@@ -59,5 +55,8 @@ FragTrap::~FragTrap()
 /******************************** highFive ***********************************/
 void FragTrap::highFivesGuys(void)
 {
-    std::cout << *this << "* high fives guys! *" << std::endl;
+    if (_hitPoint == 0)
+        std::cout << "FragTrap " << *this << " is dead and cannot do that!!!" << std::endl;
+    else
+        std::cout << *this << " * high fives guys! *" << std::endl;
 }

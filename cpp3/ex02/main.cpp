@@ -34,13 +34,13 @@ void	call_ctor_test()
 
     std::cout << "\n========= Param constructor test =========\n" << std::endl;
     {
-	FragTrap bob("Bob", 1, 2, 3);
+	FragTrap bob("Bob");
 	print_stat(bob);
     }	// bob destroyed
 
     std::cout << "\n========= Copy constructor test =========\n" << std::endl;
     {
-	FragTrap robert("Robert", 4,5,6);
+	FragTrap robert("Robert");
 	print_stat(robert);
 	FragTrap bob(robert);
 	print_stat(bob);
@@ -48,7 +48,7 @@ void	call_ctor_test()
       
     std::cout << "\n========= Copy assignment operator test =========\n" << std::endl;
     {
-	FragTrap robert("Robert", 7,8,9);
+	FragTrap robert("Robert");
 	print_stat(robert);
 	FragTrap bob;
 	print_stat(bob);
@@ -64,8 +64,8 @@ int main()
     }
     std::cout << "\n================= FragTrap Tests =================" << std::endl;
     {
-        FragTrap frag1("Bob", 100, 100, 30);
-        FragTrap frag2("Alice", 100, 100, 30);
+        FragTrap frag1("Bob");
+        FragTrap frag2("Alice");
 
         print_stat(frag1);
         print_stat(frag2);
@@ -77,6 +77,10 @@ int main()
 
         std::cout << "\n-- Special ability --" << std::endl;
         frag1.highFivesGuys();
+        // frag2.takeDamage(2147483647);
+        // while (frag2.getEnergyPoint())
+        //     frag2.attack("The Rock A.K.A Dwaine Jonhson");
+        // frag2.attack("The Rock A.K.A Dwaine Jonhson");
         frag2.highFivesGuys();
       }
 
